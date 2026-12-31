@@ -2,10 +2,10 @@ package PedroRomeroDev.studentsApi.service;
 
 import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
+import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -34,6 +34,15 @@ public class StudentService {
     public void update (String id, Student student) {
         student.setId(id);
         studentRepository.save(student);
+    }
+
+    public List<Student> search (String name, String cpf, Integer age) {
+        Student filtro = new Student();
+        if(name != null && !name.isBlank()) filtro.setNome(name);
+        if(cpf != null && !cpf.isBlank()) filtro.setCpf(cpf);
+        if(age != null && age != 0) filtro.setIdade(age);
+
+        return studentRepository.findAll(Example.of(filtro));
     }
     
 }
