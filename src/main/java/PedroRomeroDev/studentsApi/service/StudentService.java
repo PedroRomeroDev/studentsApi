@@ -3,6 +3,8 @@ package PedroRomeroDev.studentsApi.service;
 import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
+
 import java.util.UUID;
 
 @Service
@@ -22,6 +24,10 @@ public class StudentService {
 
     public Student searchById(String id) {
         return studentRepository.findById(id).orElse(null);
+    }
+
+    public void delete (String id) {
+        studentRepository.deleteById(id);
     }
     
 }
