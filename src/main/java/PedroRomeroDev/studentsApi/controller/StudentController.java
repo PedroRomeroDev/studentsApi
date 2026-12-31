@@ -4,6 +4,7 @@ import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -31,5 +32,11 @@ public class StudentController {
     @DeleteMapping("/{id}")
     public void delete (@PathVariable String id) {
         studentRepository.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public void update (@PathVariable String id, @RequestBody Student student) {
+        student.setId(id);
+        studentRepository.save(student);
     }
 }
