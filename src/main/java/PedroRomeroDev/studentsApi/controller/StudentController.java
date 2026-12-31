@@ -1,14 +1,25 @@
 package PedroRomeroDev.studentsApi.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import PedroRomeroDev.studentsApi.model.Student;
+import PedroRomeroDev.studentsApi.repository.StudentRepository;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("students")
 public class StudentController {
-    @GetMapping
-    public String test () {
-        return "API in Operation";
+
+    private final StudentRepository studentRepository;
+
+    public StudentController(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
+
+    @PostMapping
+    public Student save (@RequestBody Student student) {
+        student.setId(UUID.randomUUID().toString());
+        studentRepository.save(student);
+        return student;
     }
 }
