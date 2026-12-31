@@ -2,6 +2,7 @@ package PedroRomeroDev.studentsApi.controller;
 
 import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
+import PedroRomeroDev.studentsApi.service.StudentService;
 import org.springframework.data.domain.Example;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,10 +13,10 @@ import java.util.UUID;
 @RequestMapping("students")
 public class StudentController {
 
-    private final StudentRepository studentRepository;
+    private final StudentService studentService;
 
-    public StudentController(StudentRepository studentRepository) {
-        this.studentRepository = studentRepository;
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
     }
 
     @PostMapping
