@@ -22,4 +22,9 @@ public class StudentController {
         studentRepository.save(student);
         return student;
     }
+
+    @GetMapping("/{id}")
+    public Student searchById(@PathVariable String id) {
+        return studentRepository.findById(id).orElse(null);
+    }
 }
