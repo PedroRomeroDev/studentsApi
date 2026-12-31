@@ -2,6 +2,7 @@ package PedroRomeroDev.studentsApi.controller;
 
 import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
+import org.springframework.data.domain.Example;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -39,4 +40,20 @@ public class StudentController {
         student.setId(id);
         studentRepository.save(student);
     }
+
+    @GetMapping
+    public List <Student> search (
+            @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "cpf", required = false) String cpf,
+            @RequestParam(name = "age", required = false) Integer age
+    ){
+
+        Student filtro = new Student();
+        if(name != null && !name.isBlank()) filtro.setNome(name);
+        if(cpf != null && !cpf.isBlank()) filtro.setCpf(cpf);
+        if(age != null && age != 0) filtro.setIdade(age);
+
+        return studentRepository.findAll(Example.of(filtro));
+    }
+
 }
