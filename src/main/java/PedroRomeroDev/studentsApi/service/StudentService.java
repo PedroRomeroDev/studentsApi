@@ -4,6 +4,7 @@ import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.UUID;
 
@@ -28,6 +29,11 @@ public class StudentService {
 
     public void delete (String id) {
         studentRepository.deleteById(id);
+    }
+
+    public void update (String id, Student student) {
+        student.setId(id);
+        studentRepository.save(student);
     }
     
 }
