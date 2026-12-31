@@ -27,4 +27,9 @@ public class StudentController {
     public Student searchById(@PathVariable String id) {
         return studentRepository.findById(id).orElse(null);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete (@PathVariable String id) {
+        studentRepository.deleteById(id);
+    }
 }
