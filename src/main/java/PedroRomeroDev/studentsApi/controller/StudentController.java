@@ -24,10 +24,11 @@ public class StudentController {
         return studentService.save(student);
     }
 
-    //    @GetMapping("/{id}")
-    //    public Student searchById(@PathVariable String id) {
-    //        return studentRepository.findById(id).orElse(null);
-    //    }
+    @GetMapping("/{id}")
+    public Student searchById(@PathVariable String id) {
+        return studentService.searchById(id);
+    }
+
     //
     //    @DeleteMapping("/{id}")
     //    public void delete (@PathVariable String id) {
