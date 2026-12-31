@@ -19,5 +19,9 @@ public class StudentService {
         studentRepository.save(student);
         return student;
     }
+
+    public Student searchById(String id) {
+        return studentRepository.findById(id).orElse(null);
+    }
     
 }
