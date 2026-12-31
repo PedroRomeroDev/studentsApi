@@ -1,7 +1,9 @@
 package PedroRomeroDev.studentsApi.service;
 
+import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
 import org.springframework.stereotype.Service;
+import java.util.UUID;
 
 @Service
 public class StudentService {
@@ -10,6 +12,12 @@ public class StudentService {
 
     public StudentService (StudentRepository studentRepository) {
         this.studentRepository = studentRepository;
+    }
+
+    public Student save (Student student) {
+        student.setId(UUID.randomUUID().toString());
+        studentRepository.save(student);
+        return student;
     }
     
 }
