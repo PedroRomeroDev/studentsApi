@@ -29,11 +29,11 @@ public class StudentController {
         return studentService.searchById(id);
     }
 
-    //
-    //    @DeleteMapping("/{id}")
-    //    public void delete (@PathVariable String id) {
-    //        studentRepository.deleteById(id);
-    //    }
+    @DeleteMapping("/{id}")
+    public void delete (@PathVariable String id) {
+        studentService.delete(id);
+    }
+
     //
     //    @PutMapping("/{id}")
     //    public void update (@PathVariable String id, @RequestBody Student student) {
