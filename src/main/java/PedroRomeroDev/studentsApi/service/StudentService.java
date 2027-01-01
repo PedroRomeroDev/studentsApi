@@ -25,6 +25,7 @@ public class StudentService {
     }
 
     public Student save (Student student) {
+        validateAge(student);
         student.setId(UUID.randomUUID().toString());
         studentRepository.save(student);
         return student;
