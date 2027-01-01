@@ -40,6 +40,7 @@ public class StudentService {
     }
 
     public void update (String id, Student student) {
+        validateAge(student);
         student.setId(id);
         studentRepository.save(student);
     }
