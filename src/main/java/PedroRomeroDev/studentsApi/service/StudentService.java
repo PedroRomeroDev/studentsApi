@@ -1,5 +1,6 @@
 package PedroRomeroDev.studentsApi.service;
 
+import PedroRomeroDev.studentsApi.exception.InvalidAgeException;
 import PedroRomeroDev.studentsApi.model.Student;
 import PedroRomeroDev.studentsApi.repository.StudentRepository;
 import org.springframework.data.domain.Example;
@@ -10,6 +11,12 @@ import java.util.UUID;
 
 @Service
 public class StudentService {
+
+    private void validateAge(Student student) {
+        if (student.getIdade() < 16) {
+            throw new InvalidAgeException("Students must be 16 years of age or older to register.");
+        }
+    }
 
     private final StudentRepository studentRepository;
 
