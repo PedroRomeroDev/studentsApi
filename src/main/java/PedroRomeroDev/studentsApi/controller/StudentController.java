@@ -39,20 +39,14 @@ public class StudentController {
         studentService.update(id, student);
     }
 
-    //
-    //    @GetMapping
-    //    public List <Student> search (
-    //            @RequestParam(name = "name", required = false) String name,
-    //            @RequestParam(name = "cpf", required = false) String cpf,
-    //            @RequestParam(name = "age", required = false) Integer age
-    //    ){
-    //
-    //        Student filtro = new Student();
-    //        if(name != null && !name.isBlank()) filtro.setNome(name);
-    //        if(cpf != null && !cpf.isBlank()) filtro.setCpf(cpf);
-    //        if(age != null && age != 0) filtro.setIdade(age);
-    //
-    //        return studentRepository.findAll(Example.of(filtro));
-    //    }
+    @GetMapping
+    public List <Student> search (
+            @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "cpf", required = false) String cpf,
+            @RequestParam(name = "age", required = false) Integer age
+        ){
+
+        return studentService.search(name, cpf, age);
+    }
 
 }
