@@ -34,12 +34,11 @@ public class StudentController {
         studentService.delete(id);
     }
 
-    //
-    //    @PutMapping("/{id}")
-    //    public void update (@PathVariable String id, @RequestBody Student student) {
-    //        student.setId(id);
-    //        studentRepository.save(student);
-    //    }
+    @PutMapping("/{id}")
+    public void update (@PathVariable String id, @RequestBody Student student) {
+        studentService.update(id, student);
+    }
+
     //
     //    @GetMapping
     //    public List <Student> search (
