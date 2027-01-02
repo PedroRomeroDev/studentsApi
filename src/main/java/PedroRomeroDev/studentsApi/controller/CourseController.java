@@ -2,10 +2,7 @@ package PedroRomeroDev.studentsApi.controller;
 
 import PedroRomeroDev.studentsApi.model.Course;
 import PedroRomeroDev.studentsApi.service.CourseService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("courses")
@@ -20,6 +17,11 @@ public class CourseController {
     @PostMapping
     public Course save (@RequestBody Course course) {
         return courseService.save(course);
+    }
+
+    @GetMapping("/{id}")
+    public Course searchById (@PathVariable String id) {
+        return courseService.searchById(id);
     }
 
 }
