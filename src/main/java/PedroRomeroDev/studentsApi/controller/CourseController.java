@@ -1,6 +1,9 @@
 package PedroRomeroDev.studentsApi.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
+import PedroRomeroDev.studentsApi.model.Course;
+import PedroRomeroDev.studentsApi.service.CourseService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -8,9 +11,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("courses")
 public class CourseController {
 
-    @GetMapping
-    public String test () {
-        return "API in Operation";
+    private final CourseService courseService;
+
+    public CourseController (CourseService courseService) {
+        this.courseService = courseService;
+    }
+
+    @PostMapping
+    public Course save (@RequestBody Course course) {
+        return courseService.save(course);
     }
 
 }
