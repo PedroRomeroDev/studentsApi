@@ -16,6 +16,8 @@ public class Student {
     private String cpf;
     @Column(name = "idade")
     private Integer idade;
+    @Column(name = "course_id")
+    private String course_id;
 
     @Override
     public String toString() {
@@ -24,6 +26,7 @@ public class Student {
                 ", nome='" + nome + '\'' +
                 ", cpf='" + cpf + '\'' +
                 ", idade=" + idade +
+                ", course_id='" + course_id + '\'' +
                 '}';
     }
 
@@ -42,4 +45,8 @@ public class Student {
     public Integer getIdade() { return idade; }
 
     public void setIdade(Integer idade) { this.idade = idade; }
+
+    public String getCourse_id() { return course_id; }
+
+    public void setCourse_id(String course_id) { this.course_id = course_id; }
 }
